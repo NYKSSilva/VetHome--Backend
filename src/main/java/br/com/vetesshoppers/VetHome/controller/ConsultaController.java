@@ -36,11 +36,21 @@ public class ConsultaController {
     @PostMapping
     @Transactional
     public void criarConsulta(@RequestBody @Valid DadosCriarConsulta dados) {
-        validador.validarNovo(dados.dataConsulta(), dados.horarioConsulta());
-        repository.save(new Consulta(dados));
-    }
+        validador.validarPetDoCliente(
+            dados.idPet(),
+            dados.cpfCliente()
+                    );
 
-    @GetMapping
+    validador.validarNovo(
+            dados.dataConsulta(),
+            dados.horarioConsulta()
+            );
+
+    repository.save(new Consulta(dados));
+}
+
+
+@GetMapping
     public Page<DadosListagemConsulta> listarConsulta(
             @RequestParam String cpfCliente,
             @PageableDefault(size = 50, sort = {"dataConsulta"}) Pageable paginacao) {
@@ -59,7 +69,19 @@ public class ConsultaController {
     @Transactional
     public void atualizarConsulta(@RequestBody @Valid DadosAtualizarConsulta dados) {
         var consulta = repository.findById(dados.id())
-                .orElseThrow(() -> new RegraDeNegocioException(HttpStatus.NOT_FOUND, "Consulta não encontrada."));
+                .orElseThrow(() -> new RegraDeNegocioException(
+                        HttpStatus.NOT_FOUND,
+                        "Consulta não encontrada."
+                ));
+
+        Long idPetValidar = dados.idPet() != null
+                ? dados.idPet()
+                : consulta.getIdPet();
+
+        validador.validarPetDoCliente(
+                idPetValidar,
+                consulta.getCpfCliente()
+        );
 
         var novaData = dados.dataConsulta() != null ? dados.dataConsulta() : consulta.getDataConsulta();
         var novoHorario = dados.horarioConsulta() != null ? dados.horarioConsulta() : consulta.getHorarioConsulta();

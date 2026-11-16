@@ -7,8 +7,6 @@ public record DadosAtualizarConsulta(
 
         Long id,
 
-        String cpfCliente,
-
         Long idPet,
 
         String servicos,

@@ -1,4 +1,6 @@
 package br.com.vetesshoppers.VetHome.consulta;
+import br.com.vetesshoppers.VetHome.repositories.PetRepository;
+import java.util.Objects;
 
 import br.com.vetesshoppers.VetHome.consulta.statusConsulta.StatusConsulta;
 import br.com.vetesshoppers.VetHome.infra.RegraDeNegocioException;
@@ -30,7 +32,40 @@ public class ConsultaValidador {
     @Autowired
     private ConsultaRepository repository;
 
-    /** Nova consulta. */
+    @Autowired
+    private PetRepository petRepository;
+
+
+    public void validarPetDoCliente(Long idPet, String cpfCliente) {
+
+        if (idPet == null || cpfCliente == null || cpfCliente.isBlank()) {
+            throw new RegraDeNegocioException(
+                    HttpStatus.BAD_REQUEST,
+                    "Informe o pet e o CPF do cliente."
+            );
+        }
+        var pet = petRepository.findById(idPet)
+                .orElseThrow(() -> new RegraDeNegocioException(
+                        HttpStatus.NOT_FOUND,
+                        "Pet não encontrado."
+                ));
+
+        if (!pet.isAtivo()) {
+            throw new RegraDeNegocioException(
+                    HttpStatus.BAD_REQUEST,
+                    "Não é possível agendar uma consulta para um pet inativo."
+            );
+        }
+
+        if (!Objects.equals(pet.getCpfCliente(), cpfCliente)) {
+            throw new RegraDeNegocioException(
+                    HttpStatus.BAD_REQUEST,
+                    "O pet informado não pertence ao cliente."
+            );
+        }
+    }
+
+        /** Nova consulta. */
     public void validarNovo(LocalDate data, LocalTime horario) {
         validarSlot(data, horario);
         if (repository.existsByDataConsultaAndHorarioConsultaAndStatusConsulta(
