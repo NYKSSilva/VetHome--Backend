@@ -21,7 +21,7 @@ public class EnderecoController {
 
     @PostMapping
     @Transactional
-    public void cadastrarEndereco(@RequestBody DadosCadastroEndereco dados) {
+    public void cadastrarEndereco(@RequestBody @Valid DadosCadastroEndereco dados) {
 
         repository.save(new Endereco(dados));
     }

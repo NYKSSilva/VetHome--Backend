@@ -22,6 +22,7 @@ public class Endereco {
     private String numero;
     private String cpfCliente;
     private boolean ativo;
+    private String apelido;
 
 
     public Endereco(DadosCadastroEndereco dados){
@@ -32,6 +33,7 @@ public class Endereco {
         this.cidade = dados.cidade();
         this.numero = dados.numero();
         this.cpfCliente = dados.cpfCliente();
+        this.apelido = dados.apelido();
 //        this.cliente = cliente;
         this.ativo = true;
     }
@@ -41,7 +43,8 @@ public class Endereco {
             this.cep = dados.cep();
         if(dados.logradouro() !=null  && !dados.logradouro().isBlank())
             this.logradouro = dados.logradouro();
-        if(dados.complemento() !=null  && !dados.complemento().isBlank())
+        // complemento e apelido são opcionais: texto em branco limpa o campo
+        if(dados.complemento() != null)
             this.complemento = dados.complemento();
         if(dados.bairro() !=null  && !dados.bairro().isBlank())
             this.bairro = dados.bairro();
@@ -49,6 +52,8 @@ public class Endereco {
             this.cidade = dados.cidade();
         if(dados.numero() !=null  && !dados.numero().isBlank())
             this.numero = dados.numero();
+        if(dados.apelido() != null)
+            this.apelido = dados.apelido();
 
     }
 

@@ -23,7 +23,7 @@ public class PetController {
 
     @PostMapping
     @Transactional
-    public void cadastrarPet(@RequestBody DadosCadastroPet dados) {
+    public void cadastrarPet(@RequestBody @Valid  DadosCadastroPet dados) {
 
         repository.save(new Pet(dados));
     }

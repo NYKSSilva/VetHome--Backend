@@ -11,5 +11,6 @@ import lombok.*;
 @AllArgsConstructor
 @EqualsAndHashCode(of = "idPet")
 public class PetPhoto {
+    @Id
     private Long idPet;
 }
