@@ -1,5 +1,6 @@
 CREATE TABLE endereco (
      id INT AUTO_INCREMENT PRIMARY KEY,
+     apelido VARCHAR(20),
      logradouro VARCHAR(255) NOT NULL,
      numero INT NOT NULL,
      complemento VARCHAR(100),

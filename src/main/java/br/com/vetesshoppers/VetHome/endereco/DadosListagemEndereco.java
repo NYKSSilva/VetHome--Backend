@@ -12,8 +12,7 @@ public record DadosListagemEndereco(
         String numero
 ) {
     public  DadosListagemEndereco(Endereco endereco){
-        this(endereco.getId(), endereco.getApelido(), endereco.getCep(), endereco.getLogradouro(),
-                endereco.getComplemento(), endereco.getBairro(), endereco.getCidade(), endereco.getNumero());
+        this(endereco.getId(), endereco.getApelido(), endereco.getCep(), endereco.getLogradouro(), endereco.getComplemento(), endereco.getBairro(), endereco.getCidade(), endereco.getNumero());
     }
 }
 
